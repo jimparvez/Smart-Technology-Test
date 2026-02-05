@@ -1,66 +1,55 @@
-Package Sorting Function
+# Package Sorting Function
 
-This project implements a package sorting function for Smarter Technology’s robotic automation factory. The function determines how packages should be dispatched based on their dimensions and mass.
+This repository contains a solution for sorting packages in Smarter Technology’s robotic automation factory.  
+The function determines the correct stack for each package based on its dimensions and mass.
 
-Objective
+## Objective
 
-The goal is to classify packages into the correct stack according to predefined rules related to volume, dimensions, and weight.
+The objective is to classify packages into the appropriate stack according to predefined volume and weight rules.
 
-Sorting Rules
+## Rules
 
-A package is considered bulky if:
+A package is considered **bulky** if:
+- Its volume (width × height × length) is greater than or equal to 1,000,000 cm³, or
+- Any one of its dimensions is greater than or equal to 150 cm
 
-Its volume (width × height × length) is greater than or equal to 1,000,000 cm³
+A package is considered **heavy** if:
+- Its mass is greater than or equal to 20 kg
 
-OR any one of its dimensions is greater than or equal to 150 cm
+## Stack Classification
 
-A package is considered heavy if:
+- **STANDARD**  
+  Packages that are neither bulky nor heavy.
 
-Its mass is greater than or equal to 20 kg
+- **SPECIAL**  
+  Packages that are either bulky or heavy, but not both.
 
-Stack Classification
+- **REJECTED**  
+  Packages that are both bulky and heavy.
 
-STANDARD
-Packages that are neither bulky nor heavy.
+## Function Signature
 
-SPECIAL
-Packages that are either bulky or heavy (but not both).
+The function accepts the following parameters:
+- width (cm)
+- height (cm)
+- length (cm)
+- mass (kg)
 
-REJECTED
-Packages that are both bulky and heavy.
+The function returns one of the following strings:
+- `STANDARD`
+- `SPECIAL`
+- `REJECTED`
 
-Function Description
+## Usage
 
-The function accepts four parameters:
+Call the function by passing the package dimensions and mass to receive the appropriate stack classification.
 
-width (cm)
+## Evaluation Criteria
 
-height (cm)
+- Correct implementation of sorting logic  
+- Clean and readable code  
+- Proper handling of edge cases  
 
-length (cm)
+## Time Constraint
 
-mass (kg)
-
-It returns a string indicating the stack where the package should be dispatched:
-
-"STANDARD"
-
-"SPECIAL"
-
-"REJECTED"
-
-Example Usage
-
-Call the function with the package dimensions and mass to receive the appropriate stack classification.
-
-Evaluation Criteria
-
-Correct implementation of sorting logic
-
-Clean and readable code
-
-Proper handling of edge cases
-
-Time Constraint
-
-This solution is designed to be completed within 30 minutes, as per the challenge guidelines.
+This solution follows the challenge guideline of completing the task within 30 minutes.
